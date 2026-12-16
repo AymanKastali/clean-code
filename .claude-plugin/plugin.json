@@ -1,0 +1,12 @@
+{
+  "name": "clean-code",
+  "version": "0.1.0",
+  "description": "Clean code rules from five textbooks (Clean Code, Refactoring, A Philosophy of Software Design, The Pragmatic Programmer, Code Complete), applied while Claude writes, changes and reviews code in any language, tests included. Ships a fresh-context reviewer and a commit gate.",
+  "author": {
+    "name": "Ayman Kastali",
+    "url": "https://github.com/AymanKastali"
+  },
+  "repository": "https://github.com/AymanKastali/clean-code",
+  "license": "MIT",
+  "keywords": ["clean-code", "refactoring", "code-review", "code-quality", "testing"]
+}

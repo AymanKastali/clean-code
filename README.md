@@ -107,6 +107,7 @@ That's it. Keep working as usual: the rules apply on their own.
 ## ⚙️ How it works
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
 flowchart LR
     ask([You ask for code]) --> write[Claude writes it<br/>with the clean-code skill]
     write --> commit{git commit}

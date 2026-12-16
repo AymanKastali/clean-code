@@ -1,0 +1,16 @@
+{
+  "name": "clean-code",
+  "owner": {
+    "name": "Ayman Kastali",
+    "url": "https://github.com/AymanKastali"
+  },
+  "description": "Clean code rules from five textbooks, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "clean-code",
+      "source": "./",
+      "description": "Clean code rules applied while Claude writes, changes and reviews code in any language, plus a fresh-context reviewer.",
+      "category": "engineering"
+    }
+  ]
+}

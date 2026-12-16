@@ -8,12 +8,11 @@
   <img src="https://img.shields.io/github/stars/AymanKastali/clean-code?style=flat-square&color=111111&label=stars" alt="Stars">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/rules-150%2B-111111?style=flat-square" alt="150+ rules">
-  <img src="https://img.shields.io/badge/any-language-111111?style=flat-square" alt="Any language">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 </p>
 
 <p align="center">
-  <strong>5 classic books &middot; 150+ named rules &middot; any language &middot; tests included &middot; zero config</strong>
+  <strong>5 classic books &middot; 150+ named rules &middot; tests included &middot; zero config</strong>
 </p>
 
 <p align="center">
@@ -22,17 +21,11 @@
 
 ---
 
-You know the code. It passes the tests. It also takes you twenty minutes to understand one function, `0.85` means something only its author remembers, and `process_order()` does four things, one of them a database write.
-
-AI agents write that code all day. It works, so nobody stops it, and six months later nobody can change it.
-
-**clean-code** puts the reviewer you wish you had inside Claude: the one who has read *Clean Code*, *Refactoring*, *A Philosophy of Software Design*, *The Pragmatic Programmer* and *Code Complete*, and won't let a magic number through, even on a "quick demo".
+AI agents write code that passes the tests and that nobody can read six months later. **clean-code** puts a strict reviewer inside Claude, trained on *Clean Code*, *Refactoring*, *A Philosophy of Software Design*, *The Pragmatic Programmer* and *Code Complete*. It won't let a magic number through, not even in a "quick demo".
 
 ## 🔍 Before / after
 
-You ask Claude for a discount function.
-
-**❌ Without the plugin.** Correct. You decode every line:
+**❌ Without the plugin.** It works, but you have to decode it:
 
 ```python
 def process_order(user, cart_total, items):
@@ -41,7 +34,7 @@ def process_order(user, cart_total, items):
     return None
 ```
 
-**✅ With the plugin.** Every step has a name, so the function reads as plain English:
+**✅ With the plugin.** Every step has a name, so it reads like plain English:
 
 ```python
 def calculate_discounted_total(user: User, items: list[Item]) -> Decimal | None:
@@ -63,28 +56,24 @@ def calculate_discounted_total(user: User, items: list[Item]) -> Decimal | None:
     return (cart_subtotal * (1 - applied_discount)).quantize(CENT, rounding=ROUND_HALF_UP)
 ```
 
-Look at what else changed, beyond the names:
-
-- `cart_total` is gone. It was a second source of truth that could disagree with `items`; now the total is derived.
-- Money is `Decimal`, not a float that loses cents.
-- `0.85` and `100` are named constants, so the business rule lives in one place.
+Also: the total is computed from `items` instead of passed in, money is `Decimal`, and `0.85` and `100` are now named constants.
 
 > [!TIP]
-> **The newcomer test:** cover the right-hand side of every line and read only the names. If they tell the whole story, the code is clean.
+> **The newcomer test:** read only the names on the left. If they tell the whole story, the code is clean.
 
 ## 💡 Why it's useful
 
 | Without it | With it |
 |---|---|
-| Code that works and that you have to decode | Code a newcomer reads top to bottom, once |
-| "Just a demo" means anything goes | Same bar for demos, scripts and tests |
-| Review happens after the commit, if at all | A fresh-context reviewer on demand, and a gate before every commit Claude makes |
-| Generic advice ("keep functions small") | Named rules with book references (*Flag Argument*, CC G31, PSD *Shallow Module*), so every finding is checkable |
-| One style forced on every language | Each language keeps its idioms: Go's `err`, Python's `with`, your project's own conventions |
+| Code you have to decode | Code a newcomer reads once, top to bottom |
+| "Just a demo" means anything goes | Demos, scripts and tests meet the same bar |
+| Review after the commit, if ever | A reviewer on demand, plus a check before every commit |
+| Vague advice | Named rules with book references (*Flag Argument*, CC G31) |
+| One style for every language | Each language keeps its idioms, and your conventions win |
 
 ## 🚀 Install
 
-In Claude Code, as two separate prompts:
+In Claude Code, run these as two separate prompts:
 
 ```
 /plugin marketplace add AymanKastali/clean-code
@@ -93,36 +82,38 @@ In Claude Code, as two separate prompts:
 /plugin install clean-code@clean-code
 ```
 
-That's it. Keep working as usual: the rules apply on their own.
+That's it. The rules apply on their own.
 
 ## 🧰 What you get
 
 | Part | When it runs | What it does |
 |---|---|---|
-| **`clean-code` skill** | Automatically, whenever Claude writes, changes or reviews code | Applies the rules while the code is written, including on "just make it work" requests. |
-| **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch | Runs the reviewer on your change and shows its report unchanged. |
-| **`clean-code:reviewer` agent** | From `/clean-code:review`, or `@agent-clean-code:reviewer` | Reviews with a fresh context, so it judges code it didn't write. Each finding gives `path:line`, the rule broken with its book reference, and the fix, then a verdict. It never edits files. |
-| **Commit gate** | Automatically, before Claude runs `git commit` | Checks the staged change and blocks the commit only on clear problems. Claude gets the list, fixes it and commits again. Your own commits are untouched. |
+| **`clean-code` skill** | Automatically, whenever Claude writes or reviews code | Applies the rules as the code is written. |
+| **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch | Runs the reviewer and shows its report. |
+| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
+| **Commit gate** | Automatically, before Claude runs `git commit` | Blocks clear problems. Claude fixes them and commits again. Your own commits are untouched. |
+
+## 🛑 What the commit gate blocks
+
+It blocks only problems that are certain from the diff, never matters of style:
+
+- **Magic numbers**: `0.85` instead of `VIP_DISCOUNT_RATE`
+- **Unnamed conditions**: three or more clauses inline, or `and` mixed with `or`
+- **Flag arguments**: `def price(total, vip): if vip: ...`
+- **Swallowed errors**: `except Exception: return None`
+- **Dead code**: commented-out blocks, unused imports, functions and parameters
+- **Tests that repeat the formula** they are meant to check
+- **Floats for money**
+
+The skill and the reviewer go much further.
 
 ## ⚙️ How it works
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
-flowchart LR
-    ask([You ask for code]) --> write[Claude writes it<br/>with the clean-code skill]
-    write --> commit{git commit}
-    commit --> gate[Commit gate<br/>checks the diff]
-    gate -- clean --> done([Committed ✓])
-    gate -- blockers --> fix[Claude names the steps]
-    fix --> commit
-    review[/"/clean-code:review"/] -.-> reviewer["Fresh-context reviewer<br/>path:line · rule · fix"]
-```
+<p align="center">
+  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code. Claude writes it with the clean-code skill, and its git commit passes through the commit gate, which sends back blockers to fix or, when the change is clean, lets the commit through. Any time, you can run /clean-code:review, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the commit gate and the reviewer follow them too.">
+</p>
 
-**The first rule: name every step.** It outranks every other rule. Every intermediate result, every compound condition, every meaningful literal gets a name from the business domain. Guard clauses go first, so the main path runs unindented to the end.
-
-Then the shape of the file: it reads like a newspaper. Purpose first, public functions next, each private helper directly under its first caller.
-
-Then the long tail: [150+ rules in 15 sections](skills/clean-code/rules.md) (names, functions, comments, errors, boundaries, concurrency, tests and more), plus a smell index. Where the books disagree (small functions vs deep modules, comments, error codes), [the skill](skills/clean-code/SKILL.md) says which rule wins.
+**Rule #1: name every step.** Every intermediate result, compound condition and meaningful literal gets a name from the business domain. After that come [150+ rules in 15 sections](skills/clean-code/rules.md). Where the books disagree, [the skill](skills/clean-code/SKILL.md) says which rule wins.
 
 > [!NOTE]
 > **Your rules win.** Precedence, highest first:
@@ -130,20 +121,6 @@ Then the long tail: [150+ rules in 15 sections](skills/clean-code/rules.md) (nam
 > 1. Your project's conventions in `CLAUDE.md`, `AGENTS.md` or `CONTEXT.md`
 > 2. The language file: [Python](skills/clean-code/languages/python.md), [Go](skills/clean-code/languages/go.md)
 > 3. The general rules
-
-## 🛑 What the commit gate blocks
-
-Only what is clear and certain from the diff. Style preferences and naming taste never block a commit.
-
-- **Magic numbers**: `0.85` instead of `VIP_DISCOUNT_RATE`
-- **Conditions you have to decode**: three or more clauses inline, or `and` mixed with `or`
-- **Flag arguments**: `def price(total, vip): if vip: ...` means it should be two functions
-- **Swallowed errors**: `except Exception: return None`
-- **Dead code**: commented-out blocks, unused imports, functions and parameters
-- **Tests that repeat the formula** they are supposed to check, so they pass when it is wrong
-- **Floats for money** instead of an exact decimal type or integer cents
-
-The skill and the reviewer go much further: vague names, train wrecks like `order.customer.address.country`, hidden side effects, shallow modules, shared mutable state, tests that check several behaviours at once.
 
 ## 📄 License
 

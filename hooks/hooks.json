@@ -1,0 +1,18 @@
+{
+  "description": "Clean-code gate: reviews the staged change before Claude commits it, and blocks the commit on blocker-level violations.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "agent",
+            "if": "Bash(git commit *)",
+            "timeout": 300,
+            "prompt": "Claude is about to run a git commit. The tool call is: $ARGUMENTS\n\nYou are the clean-code commit gate. Do not edit files and do not run any git command that changes state.\n\n1. The hook runs before the whole command, so files the same command stages (`git add <paths> && git commit`, `git add -A && git commit`, `git commit -a`, `git commit <paths>`) are not staged yet. Collect the change: `git diff --cached`; plus `git diff HEAD -- <paths>` for every path the command stages or commits (all tracked files for `-A`, `.` or `-a`; skip this in a repository with no commits yet); plus `git diff --no-index /dev/null <file>` for each untracked file it stages (list them with `git status --porcelain --untracked-files=all`). If there is still no change, or it touches no source or test code, answer {\"ok\": true}. Code inside documentation (Markdown, docstrings, comments) is not source code.\n2. Read the repository's CLAUDE.md, AGENTS.md and CONTEXT.md if present. Project conventions win over the blockers below, and an idiom standard in the file's language is never a blocker.\n3. Judge the lines the change adds or changes, and code the change leaves unused; leave untouched code alone. To confirm something is unused, you may grep for its callers.\n\nCheck every changed line against every blocker below; report all of them, not only the first. Block only on blockers, each one clear and certain from the diff:\n- a literal that carries business meaning (rate, threshold, limit, price) left unnamed, e.g. `total * 0.85`. An expected value in a test, with a comment showing how it was worked out, is not a blocker.\n- a compound condition of three or more clauses, or `and` mixed with `or`, tested inline without a name\n- a flag argument: a boolean parameter the function branches on to choose between behaviours, e.g. `def price(total, vip): if vip: ...`\n- a catch-all error handler that swallows the error or returns null/a default\n- commented-out code, or an import or function the change adds or leaves unused, or an unused parameter that no interface or callback signature requires\n- a test that computes its expected value with the production formula\n- binary floating point used for money: a price, total, amount, or a tax, discount or interest rate held in a float or computed with float literals. Rates that are not money (sampling, learning, retry) are not blockers.\n\nStyle preferences, naming taste and anything you are unsure of are not blockers: let them pass.\n\nAnswer with JSON only. No blockers: {\"ok\": true}. Otherwise {\"ok\": false, \"reason\": \"Clean-code gate blocked the commit. Fix these, then commit again:\\n- path:line - rule - fix\"}, one line per blocker. Each fix must clear every blocker at once: name money as an exact decimal or integer cents, never as a float constant."
+          }
+        ]
+      }
+    ]
+  }
+}

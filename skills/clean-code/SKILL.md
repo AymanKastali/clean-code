@@ -7,7 +7,11 @@ description: Use when writing, changing, refactoring or reviewing code in any pr
 
 Code is read far more than it is written. Every line you write or approve must read like well-written prose to a newcomer: intention-revealing names, small focused units, one level of abstraction per function, no duplication, no dead or speculative code.
 
-**Scope:** every programming language, production code and test code. The rules are stated language-neutrally; the examples are Python. In another language, apply the same rule with that language's equivalent construct (a Python `dataclass` is a record, struct or value class elsewhere; `Decimal` is the language's exact decimal type) and follow the language's standard conventions (CC G24). The project's documented conventions (`CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, a style guide) win over these general rules.
+**Scope:** every programming language, production code and test code. The rules are language-neutral; names in them are illustrations, written in the target language's own casing. Apply each rule with the language's own construct (a record, struct or value class for a value type; the language's exact decimal type, or integer minor units, for money; its standard error mechanism for errors) and follow its standard conventions (CC G24).
+
+**Language file.** Before writing or reviewing a file, read `languages/<language>.md` for its language if one exists ([python.md](languages/python.md), [go.md](languages/go.md)). It holds the worked examples and the idioms that take precedence over a general rule where the two conflict. With no language file, apply the rules through the language's standard conventions.
+
+Precedence, highest first: the project's documented conventions (`CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, a style guide), then the language file, then these general rules.
 
 **Sources**: *Clean Code* (Martin) **CC**, *Refactoring* 2nd ed. (Fowler) **RF**, *A Philosophy of Software Design* (Ousterhout) **PSD**, *The Pragmatic Programmer* 20th ed. (Hunt & Thomas) **PP**, *Code Complete* 2nd ed. (McConnell) **CCo**. Where the books disagree, the table under **Where the books disagree** decides. The complete rule catalogue is [rules.md](rules.md): the core rules of each book plus every named smell, heuristic and red flag. Read it when reviewing, and whenever a rule below is unclear.
 
@@ -22,66 +26,10 @@ Code is read far more than it is written. Every line you write or approve must r
 3. **Guard clauses first.** Reject the cases you do not handle and return early. The main path then runs at the top level, unindented, to the end of the function. (RF *Replace Nested Conditional with Guard Clauses*, CCo)
 4. **Name every literal that carries meaning.** Rates, thresholds, limits, sizes and labels are named constants, or named locals when one function uses them (`vip_discount_rate`, not `0.85`). Bare literals are allowed only for 0, 1, an empty string or collection, and values whose meaning is obvious where they appear. (CC G25)
 5. **Each branch of a conditional expression is a name.** `vip_discount_rate if is_vip_member else standard_discount_rate`, never `total * 0.85 if user.tier == "VIP" else total * 0.90`. A branch may be a single call, never arithmetic or a chain. If a branch needs more, use a guard clause.
-6. **Typed inputs, one source of truth.** Pass domain value types, not loose primitives. Derive a value from its source instead of also accepting it as a parameter: compute `cart_subtotal` from `items` rather than taking `cart_total` alongside `items`, where the two can disagree. Use exact types for exact values (an exact decimal type for money, never binary floating point). (RF *Replace Primitive with Object*, *Replace Parameter with Query*; CCo)
+6. **Typed inputs, one source of truth.** Pass domain value types, not loose primitives. Derive a value from its source instead of also accepting it as a parameter: compute `cart_subtotal` from `items` rather than taking `cart_total` alongside `items`, where the two can disagree. Use exact types for exact values (an exact decimal type or integer minor units for money, never binary floating point). (RF *Replace Primitive with Object*, *Replace Parameter with Query*; CCo)
 7. **Names say what, not how.** `calculate_discounted_total`, not `process_order`; `stock_count`, not `stock`; `item`, not `i`. (CC N1, G20)
 
-```python
-# Before: correct, but every line has to be decoded
-def process_order(user, cart_total, items):
-    if (
-        user.is_active
-        and not user.is_suspended
-        and (cart_total > 100 or user.tier == "VIP")
-        and len(items) > 0
-        and all(i.stock > 0 for i in items)
-    ):
-        return cart_total * 0.85 if user.tier == "VIP" else cart_total * 0.90
-    return None
-
-
-# After: every step has a name, and the function reads as plain English
-@dataclass(frozen=True)
-class Item:
-    name: str
-    price: Decimal
-    stock_count: int
-
-
-@dataclass(frozen=True)
-class User:
-    name: str
-    tier: str
-    is_active: bool
-    is_suspended: bool
-
-
-def calculate_discounted_total(user: User, items: list[Item]) -> Decimal | None:
-    cart_subtotal = sum((item.price for item in items), Decimal("0.00"))
-    has_items_in_cart = len(items) > 0
-    all_items_in_stock = all(item.stock_count > 0 for item in items)
-
-    account_in_good_standing = user.is_active and not user.is_suspended
-    discount_threshold = Decimal("100.00")
-    exceeds_discount_threshold = cart_subtotal > discount_threshold
-    is_vip_member = user.tier == "VIP"
-
-    is_eligible_for_discount = (
-        account_in_good_standing
-        and has_items_in_cart
-        and all_items_in_stock
-        and (exceeds_discount_threshold or is_vip_member)
-    )
-    if not is_eligible_for_discount:
-        return None
-
-    vip_discount_rate = Decimal("0.15")
-    standard_discount_rate = Decimal("0.10")
-    applied_discount = vip_discount_rate if is_vip_member else standard_discount_rate
-    discount_multiplier = Decimal("1.00") - applied_discount
-
-    final_total = cart_subtotal * discount_multiplier
-    return final_total.quantize(Decimal("0.01"))
-```
+The worked before/after example for this rule is under **Name every step** in the language file.
 
 The test: cover the right-hand sides and read only the names, top to bottom. If that tells the whole story of the function, the function passes.
 
@@ -94,7 +42,7 @@ Do not overdo it. A name that only repeats its expression (`items_length = len(i
 | Function size | Small and focused (CC), but never *shallow* (PSD): a function earns its existence by hiding real work behind a simpler interface. Split by responsibility, never by line count, and never into one-line pass-throughs. |
 | Comments | Code says *what*; comments say *why* and record what the code cannot (units, invariants, a non-obvious reason, an interface contract). A comment that restates the code is deleted. (CC ch. 4, PSD ch. 12–13) |
 | Classes | Prefer deep modules with small interfaces (PSD) over many tiny classes; split a class when it has more than one reason to change (CC SRP), not to make it shorter. |
-| Exceptions | Use exceptions rather than error codes (CC), and first try to define the error out of existence with an API that cannot be misused (PSD). |
+| Errors | Use the language's error mechanism rather than error codes (CC), and first try to define the error out of existence with an API that cannot be misused (PSD). |
 | Multiple returns | Allowed and encouraged for guard clauses (RF, CCo); a single exit is not a goal. |
 
 ## The shape of readable code
@@ -118,20 +66,7 @@ Whoever reads only the top of the file learns what the module does. Reading furt
 - Work with the domain objects themselves, not with lists of their indices.
 - A function that tries one source and falls back to another says so with two named steps, not with an empty result the caller turns into a fallback.
 
-```python
-# Before: correct, but each line has to be decoded
-section = outline[_latest_starting(outline, section_indices)].title if section_indices else None
-chapter, section = _outline_chapter_and_section(outline, page) or _heading_chapter_and_section(headings)
-
-# After: one idea per line, the story reads top-down
-if chapter is None:
-    return _chapter_and_section_from_headings(headings)
-sections = _sections_open_on(page, chapter)
-if not sections:
-    return chapter.title, None
-section = _last_to_start(sections)
-return chapter.title, section.title
-```
+The worked before/after example is under **Line shape** in the language file.
 
 ## While writing: the smells agents miss
 
@@ -144,7 +79,7 @@ Check each before you hand code over:
 5. **Law of Demeter.** No train wrecks (`order.customer.address.country`, `a.b().c().d`). Ask the nearest object. (CC G36, RF *Message Chains*)
 6. **One responsibility per unit.** Calculation, I/O and side effects live in separate units; the orchestrating function only wires them. Collaborators with side effects (database, network, clock, randomness) are passed in, not created inside or reached through globals, so construction is separate from use. (CC ch. 10–11, PSD)
 7. **One level of abstraction per function.** Policy ("apply VAT") and mechanics (string slicing, dictionary lookups) live in different functions. (CC G6, G34)
-8. **Errors.** No catch-all handler that returns null or a default; no null where a collection is expected; catch the narrowest error you can handle, and say what failed with which input. Release every resource you acquire, on every path. (CC ch. 7, PP *Finish What You Start*)
+8. **Errors.** No catch-all handler that swallows an error or returns null or a default; no null where a collection is expected; handle the narrowest error you can, and say what failed with which input. Release every resource you acquire, on every path. (CC ch. 7, PP *Finish What You Start*)
 9. **Shared mutable state.** No module-level mutable data; under concurrency, shared data is confined, copied or protected, and the critical section is as small as possible. (CC ch. 13, PP *Shared State Is Incorrect State*)
 10. **No dead or speculative code.** No commented-out code, unused parameters, "for later" hooks or pass-through wrappers. (RF *Speculative Generality*, *Remove Dead Code*)
 
@@ -160,51 +95,7 @@ Test code is held to the same standard as production code: readability matters m
 6. **Cover boundaries and the neighbourhood of every bug**: test exactly at, just below and just above each threshold, and add more tests where one bug was found. (CC T5, T6)
 7. **Never skip or silence a failing test** without recording the open question it raises. (CC T4)
 
-```python
-# Before: three concepts in one test, unexplained numbers
-def test_invoice():
-    assert invoice_total([Line("a", Decimal("10"), 12)]) == Decimal("136.80")
-    assert invoice_total([Line("b", Decimal("5"), 1)]) == Decimal("6.00")
-    with pytest.raises(ValueError):
-        invoice_total([])
-
-
-# After: one behaviour per test, each named for the rule it proves
-def a_line(unit_price: str, quantity: int) -> Line:
-    return Line(description="item", unit_price=Decimal(unit_price), quantity=quantity)
-
-
-def test_bulk_order_gets_discount_before_vat():
-    bulk_order = [a_line(unit_price="10.00", quantity=BULK_DISCOUNT_THRESHOLD)]
-
-    total = invoice_total(bulk_order)
-
-    expected_total = Decimal("114.00")  # 10 x 10.00, less 5% bulk discount, plus 20% VAT
-    assert total == expected_total
-
-
-def test_order_just_above_bulk_threshold_gets_discount():
-    bulk_order = [a_line(unit_price="10.00", quantity=BULK_DISCOUNT_THRESHOLD + 1)]
-
-    total = invoice_total(bulk_order)
-
-    expected_total = Decimal("125.40")  # 11 x 10.00, less 5% bulk discount, plus 20% VAT
-    assert total == expected_total
-
-
-def test_order_just_below_bulk_threshold_pays_full_price():
-    small_order = [a_line(unit_price="10.00", quantity=BULK_DISCOUNT_THRESHOLD - 1)]
-
-    total = invoice_total(small_order)
-
-    expected_total = Decimal("108.00")  # 9 x 10.00, no discount, plus 20% VAT
-    assert total == expected_total
-
-
-def test_empty_invoice_is_rejected():
-    with pytest.raises(ValueError, match="at least one line"):
-        invoice_total([])
-```
+The worked before/after example is under **Test code** in the language file.
 
 ## While reviewing
 
@@ -226,4 +117,4 @@ def test_empty_invoice_is_rejected():
 | "Renaming the flag is enough." | A flag means two functions. |
 | "The linter passed, so it's clean." | Linters catch formatting, not design. |
 | "It's just test code." | Tests are read more than production code; same bar. |
-| "This language does it differently." | Apply the rule with the language's own construct. |
+| "This language does it differently." | Apply the rule with the language's own construct; the language file says where its idiom wins. |

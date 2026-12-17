@@ -1,6 +1,6 @@
 # Clean code rule catalogue
 
-Applies to every programming language, production code and test code. Apply every section. Each rule names its source: **CC** *Clean Code* (heuristic IDs C, E, F, G, J, N, T from chapter 17), **RF** *Refactoring* 2nd ed. (smell → refactorings), **PSD** *A Philosophy of Software Design* (red flags), **PP** *The Pragmatic Programmer* 20th ed., **CCo** *Code Complete* 2nd ed.
+Applies to production code in every programming language; tests, one-off scripts, demos and examples are out of scope. Apply every section. Each rule names its source: **CC** *Clean Code* (heuristic IDs C, E, F, G, J, N from chapter 17), **RF** *Refactoring* 2nd ed. (smell → refactorings), **PSD** *A Philosophy of Software Design* (red flags), **PP** *The Pragmatic Programmer* 20th ed., **CCo** *Code Complete* 2nd ed.
 
 The goal behind every rule: manage complexity (CCo), keep code easy to change (PP *ETC*), and invest in design continually rather than patching tactically (PSD *strategic programming*). Leave no broken windows: fix a bad design or name when you see it (PP), and leave code cleaner than you found it (CC *Boy Scout Rule*).
 
@@ -152,7 +152,6 @@ The goal behind every rule: manage complexity (CCo), keep code easy to change (P
 ## 11. Boundaries
 
 - Keep third-party APIs behind a thin adapter in your own terms. (CC ch. 8)
-- Learn a third-party API with learning tests that pin the behaviour you rely on. (CC ch. 8)
 - For code that does not exist yet, define the interface you wish you had and adapt to the real one later. (CC ch. 8)
 
 ## 12. Concurrency
@@ -177,26 +176,7 @@ The goal behind every rule: manage complexity (CCo), keep code easy to change (P
 - Know the algorithmic cost of what you write; estimate before you optimize. (PP)
 - Refactor early, refactor often. (PP)
 
-## 14. Tests
-
-- Three laws of test-driven development: no production code without a failing test; no more test than enough to fail; no more production code than enough to pass. (CC ch. 9)
-- Keep tests as clean as production code; readability is the most important property of a test. (CC ch. 9)
-- Domain-specific testing language: helpers and builders that make tests read like a specification. (CC ch. 9)
-- Tests may trade efficiency for clarity (dual standard), never clarity for brevity. (CC ch. 9)
-- One concept per test; build–operate–check (given–when–then) structure. (CC ch. 9)
-- Expected values are named literals worked out by hand, never recomputed with the production formula: a test that repeats the formula passes when the formula is wrong.
-- F.I.R.S.T.: fast, independent, repeatable, self-validating, timely. (CC ch. 9, T9)
-- Test everything that could break; a test suite is insufficient while any condition or calculation is unverified. (CC T1)
-- Measure coverage when the project can, and read the gaps. (CC T2, T8)
-- Don't skip trivial tests: their documentation value exceeds their cost. (CC T3)
-- An ignored or skipped test is a question about an ambiguity; record the question. (CC T4)
-- Test boundary conditions: at, just below and just above every limit. (CC T5)
-- Exhaustively test near bugs: bugs congregate. (CC T6)
-- Patterns of failure are revealing: order test cases so that which ones fail diagnoses the problem. (CC T7)
-- Building and testing each take one step. (CC E1, E2)
-- Test your software, or your users will. (PP)
-
-## 15. Smell index
+## 14. Smell index
 
 Use these names in review findings.
 
@@ -204,4 +184,4 @@ Use these names in review findings.
 
 **PSD red flags:** Shallow Module · Information Leakage · Temporal Decomposition · Overexposure · Pass-Through Method · Repetition · Special-General Mixture · Conjoined Methods · Comment Repeats Code · Implementation Documentation Contaminates Interface · Vague Name · Hard to Pick Name · Hard to Describe · Nonobvious Code.
 
-**CC heuristics (ch. 17):** C1 Inappropriate Information · C2 Obsolete Comment · C3 Redundant Comment · C4 Poorly Written Comment · C5 Commented-Out Code · E1 Build Requires More Than One Step · E2 Tests Require More Than One Step · F1 Too Many Arguments · F2 Output Arguments · F3 Flag Arguments · F4 Dead Function · G1 Multiple Languages in One Source File · G2 Obvious Behavior Is Unimplemented · G3 Incorrect Behavior at the Boundaries · G4 Overridden Safeties · G5 Duplication · G6 Code at Wrong Level of Abstraction · G7 Base Classes Depending on Their Derivatives · G8 Too Much Information · G9 Dead Code · G10 Vertical Separation · G11 Inconsistency · G12 Clutter · G13 Artificial Coupling · G14 Feature Envy · G15 Selector Arguments · G16 Obscured Intent · G17 Misplaced Responsibility · G18 Inappropriate Static · G19 Use Explanatory Variables · G20 Function Names Should Say What They Do · G21 Understand the Algorithm · G22 Make Logical Dependencies Physical · G23 Prefer Polymorphism to If/Else or Switch/Case · G24 Follow Standard Conventions · G25 Replace Magic Numbers with Named Constants · G26 Be Precise · G27 Structure over Convention · G28 Encapsulate Conditionals · G29 Avoid Negative Conditionals · G30 Functions Should Do One Thing · G31 Hidden Temporal Couplings · G32 Don't Be Arbitrary · G33 Encapsulate Boundary Conditions · G34 Functions Should Descend Only One Level of Abstraction · G35 Keep Configurable Data at High Levels · G36 Avoid Transitive Navigation · J1 Avoid Long Import Lists (language-specific: follow the language's import convention) · J2 Don't Inherit Constants · J3 Constants versus Enums · N1 Choose Descriptive Names · N2 Choose Names at the Appropriate Level of Abstraction · N3 Use Standard Nomenclature Where Possible · N4 Unambiguous Names · N5 Use Long Names for Long Scopes · N6 Avoid Encodings · N7 Names Should Describe Side-Effects · T1 Insufficient Tests · T2 Use a Coverage Tool · T3 Don't Skip Trivial Tests · T4 An Ignored Test Is a Question about an Ambiguity · T5 Test Boundary Conditions · T6 Exhaustively Test Near Bugs · T7 Patterns of Failure Are Revealing · T8 Test Coverage Patterns Can Be Revealing · T9 Tests Should Be Fast.
+**CC heuristics (ch. 17):** C1 Inappropriate Information · C2 Obsolete Comment · C3 Redundant Comment · C4 Poorly Written Comment · C5 Commented-Out Code · E1 Build Requires More Than One Step · E2 Tests Require More Than One Step · F1 Too Many Arguments · F2 Output Arguments · F3 Flag Arguments · F4 Dead Function · G1 Multiple Languages in One Source File · G2 Obvious Behavior Is Unimplemented · G3 Incorrect Behavior at the Boundaries · G4 Overridden Safeties · G5 Duplication · G6 Code at Wrong Level of Abstraction · G7 Base Classes Depending on Their Derivatives · G8 Too Much Information · G9 Dead Code · G10 Vertical Separation · G11 Inconsistency · G12 Clutter · G13 Artificial Coupling · G14 Feature Envy · G15 Selector Arguments · G16 Obscured Intent · G17 Misplaced Responsibility · G18 Inappropriate Static · G19 Use Explanatory Variables · G20 Function Names Should Say What They Do · G21 Understand the Algorithm · G22 Make Logical Dependencies Physical · G23 Prefer Polymorphism to If/Else or Switch/Case · G24 Follow Standard Conventions · G25 Replace Magic Numbers with Named Constants · G26 Be Precise · G27 Structure over Convention · G28 Encapsulate Conditionals · G29 Avoid Negative Conditionals · G30 Functions Should Do One Thing · G31 Hidden Temporal Couplings · G32 Don't Be Arbitrary · G33 Encapsulate Boundary Conditions · G34 Functions Should Descend Only One Level of Abstraction · G35 Keep Configurable Data at High Levels · G36 Avoid Transitive Navigation · J1 Avoid Long Import Lists (language-specific: follow the language's import convention) · J2 Don't Inherit Constants · J3 Constants versus Enums · N1 Choose Descriptive Names · N2 Choose Names at the Appropriate Level of Abstraction · N3 Use Standard Nomenclature Where Possible · N4 Unambiguous Names · N5 Use Long Names for Long Scopes · N6 Avoid Encodings · N7 Names Should Describe Side-Effects.

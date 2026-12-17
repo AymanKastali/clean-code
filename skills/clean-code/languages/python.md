@@ -14,7 +14,6 @@ Python idioms for the clean-code rules, and the worked examples. Where an idiom 
 - **Mutable defaults**: never a mutable default argument (`items=[]`); default to `None` or use `field(default_factory=list)`.
 - **Short names**: one-letter names only in a comprehension or a loop of a few lines over an obvious collection.
 - **Conditional expressions**: `a if condition else b`, where each branch is a name or a single call.
-- **Tests**: pytest, plain `assert`, `pytest.raises(..., match=...)` for errors; builders are plain functions (`a_line(...)`); `@pytest.mark.parametrize` only for rows that check the same behaviour, each row given an `id` that reads as a sentence.
 
 ## Name every step
 
@@ -98,52 +97,4 @@ if not sections:
     return chapter.title, None
 section = _last_to_start(sections)
 return chapter.title, section.title
-```
-
-## Test code
-
-```python
-# Before: three concepts in one test, unexplained numbers
-def test_invoice():
-    assert invoice_total([Line("a", Decimal("10"), 12)]) == Decimal("136.80")
-    assert invoice_total([Line("b", Decimal("5"), 1)]) == Decimal("6.00")
-    with pytest.raises(ValueError):
-        invoice_total([])
-
-
-# After: one behaviour per test, each named for the rule it proves
-def a_line(unit_price: str, quantity: int) -> Line:
-    return Line(description="item", unit_price=Decimal(unit_price), quantity=quantity)
-
-
-def test_order_at_bulk_threshold_gets_discount():
-    bulk_order = [a_line(unit_price="10.00", quantity=BULK_DISCOUNT_THRESHOLD)]
-
-    total = invoice_total(bulk_order)
-
-    expected_total = Decimal("114.00")  # 10 x 10.00, less 5% bulk discount, plus 20% VAT
-    assert total == expected_total
-
-
-def test_order_just_above_bulk_threshold_gets_discount():
-    bulk_order = [a_line(unit_price="10.00", quantity=BULK_DISCOUNT_THRESHOLD + 1)]
-
-    total = invoice_total(bulk_order)
-
-    expected_total = Decimal("125.40")  # 11 x 10.00, less 5% bulk discount, plus 20% VAT
-    assert total == expected_total
-
-
-def test_order_just_below_bulk_threshold_pays_full_price():
-    small_order = [a_line(unit_price="10.00", quantity=BULK_DISCOUNT_THRESHOLD - 1)]
-
-    total = invoice_total(small_order)
-
-    expected_total = Decimal("108.00")  # 9 x 10.00, no discount, plus 20% VAT
-    assert total == expected_total
-
-
-def test_empty_invoice_is_rejected():
-    with pytest.raises(ValueError, match="at least one line"):
-        invoice_total([])
 ```

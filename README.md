@@ -12,12 +12,12 @@
   <a href="https://github.com/AymanKastali/clean-code/stargazers"><img src="https://img.shields.io/github/stars/AymanKastali/clean-code?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=github&amp;label=stars&amp;color=8957e5" alt="GitHub stars"></a>
   <a href="https://github.com/AymanKastali/clean-code/releases/latest"><img src="https://img.shields.io/github/v/release/AymanKastali/clean-code?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=github&amp;label=release&amp;color=bf8700" alt="Latest release"></a>
   <a href="#-install"><img src="https://img.shields.io/badge/Claude_Code-plugin-D97757?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=claude" alt="Claude Code plugin"></a>
-  <a href="skills/clean-code/rules.md"><img src="https://img.shields.io/badge/rules-150%2B-2ea043?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=bookstack" alt="150+ rules"></a>
+  <a href="skills/clean-code/rules.md"><img src="https://img.shields.io/badge/rules-130%2B-2ea043?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=bookstack" alt="130+ rules"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=opensourceinitiative" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <strong>5 classic books &middot; 150+ named rules &middot; tests included &middot; zero config</strong>
+  <strong>5 classic books &middot; 130+ named rules &middot; production code &middot; zero config</strong>
 </p>
 
 ---
@@ -70,7 +70,7 @@ That's it. The rules apply on their own.
 |---|---|---|
 | **`clean-code` skill** | Automatically, whenever Claude writes or reviews code | Applies the rules as the code is written. |
 | **`/clean-code:review`** | When a pull request is ready: `/clean-code:review 42` or the pull request's URL. With no target, it reviews the current branch's open pull request; it also takes files, a commit range or a branch | Runs the reviewer and shows its report. |
-| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews production code (tests are skipped) with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
+| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews production code (tests, one-off scripts and demos are skipped) with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
 
 ## ⚙️ How it works
 

@@ -71,7 +71,7 @@ Also: the total is computed from `items` instead of passed in, money is `Decimal
 |---|---|
 | Code you have to decode | Code a newcomer reads once, top to bottom |
 | "Just a demo" means anything goes | Demos, scripts and tests meet the same bar |
-| Review after the merge, if ever | A reviewer on demand, plus a check before every pull request |
+| Review after the merge, if ever | A reviewer on demand, plus a check before every pull request and every push to it |
 | Vague advice | Named rules with book references (*Flag Argument*, CC G31) |
 | One style for every language | Each language keeps its idioms, and your conventions win |
 
@@ -96,10 +96,11 @@ That's it. The rules apply on their own.
 | **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch; with no target, the current branch | Runs the reviewer and shows its report. |
 | **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
 | **Pull request gate** | Automatically, before Claude opens a pull request (`gh pr create` or any MCP `create_pull_request` tool) | Checks the whole branch once and blocks clear problems. Claude fixes them in a new commit, pushes and opens the pull request again. Commits stay fast, and your own pull requests are untouched. |
+| **Push gate** | Automatically, before Claude runs `git push` to a branch that has an open pull request | Checks only the new commits and blocks clear problems, so follow-up commits get the same check as the pull request. Claude fixes them in a new commit and pushes again. Your own pushes are untouched. |
 
-## 🛑 What the pull request gate blocks
+## 🛑 What the gates block
 
-It blocks only problems that are certain from the diff, never matters of style:
+Both gates block only problems that are certain from the diff, never matters of style:
 
 - **Magic numbers**: `0.85` instead of `VIP_DISCOUNT_RATE`
 - **Unnamed conditions**: three or more clauses inline, or `and` mixed with `or`

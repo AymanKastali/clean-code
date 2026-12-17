@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".claude-plugin/icon.png" width="128" alt="clean-code logo: a green check mark between purple curly braces">
+</p>
+
 <h1 align="center">clean-code</h1>
 
 <p align="center">

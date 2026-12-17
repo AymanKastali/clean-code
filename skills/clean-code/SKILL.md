@@ -1,13 +1,13 @@
 ---
 name: clean-code
-description: Use when writing, changing, refactoring or reviewing code in any programming language, production code or tests, including quick fixes, demos, scripts and "just make it work" requests, and when someone asks for a light or non-pedantic review.
+description: Use when writing, changing, refactoring or reviewing production code in any programming language, including quick fixes and "just make it work" requests, and when someone asks for a light or non-pedantic review. Not for tests, one-off scripts, demos or examples.
 ---
 
 # Clean Code
 
 Code is read far more than it is written. Every line you write or approve must read like well-written prose to a newcomer: intention-revealing names, small focused units, one level of abstraction per function, no duplication, no dead or speculative code.
 
-**Scope:** every programming language, production code and test code when writing; production code only when reviewing. The rules are language-neutral; names in them are illustrations, written in the target language's own casing. Apply each rule with the language's own construct (a record, struct or value class for a value type; the language's exact decimal type, or integer minor units, for money; its standard error mechanism for errors) and follow its standard conventions (CC G24).
+**Scope:** production code only, in every programming language: the code the project ships and runs. Tests, test helpers and fixtures, one-off scripts, demos and examples are out of scope; write and review them without these rules. The rules are language-neutral; names in them are illustrations, written in the target language's own casing. Apply each rule with the language's own construct (a record, struct or value class for a value type; the language's exact decimal type, or integer minor units, for money; its standard error mechanism for errors) and follow its standard conventions (CC G24).
 
 **Language file.** Before writing or reviewing a file, read `languages/<language>.md` for its language if one exists ([python.md](languages/python.md), [go.md](languages/go.md)). It holds the worked examples and the idioms that take precedence over a general rule where the two conflict. With no language file, apply the rules through the language's standard conventions.
 
@@ -15,7 +15,7 @@ Precedence, highest first: the project's documented conventions (`CLAUDE.md`, `A
 
 **Sources**: *Clean Code* (Martin) **CC**, *Refactoring* 2nd ed. (Fowler) **RF**, *A Philosophy of Software Design* (Ousterhout) **PSD**, *The Pragmatic Programmer* 20th ed. (Hunt & Thomas) **PP**, *Code Complete* 2nd ed. (McConnell) **CCo**. Where the books disagree, the table under **Where the books disagree** decides. The complete rule catalogue is [rules.md](rules.md): the core rules of each book plus every named smell, heuristic and red flag. Read it when reviewing, and whenever a rule below is unclear.
 
-**Violating the letter of these rules is violating their spirit.** Time pressure, "just a demo" and "nothing pedantic" do not lower the bar. Clean code is not slower to write; it is the same code with better names and seams.
+**Violating the letter of these rules is violating their spirit.** Time pressure, "just make it work" and "nothing pedantic" do not lower the bar. Clean code is not slower to write; it is the same code with better names and seams.
 
 ## The first rule: name every step
 
@@ -26,7 +26,7 @@ Precedence, highest first: the project's documented conventions (`CLAUDE.md`, `A
 3. **Guard clauses first.** Reject the cases you do not handle and return early. The main path then runs at the top level, unindented, to the end of the function. (RF *Replace Nested Conditional with Guard Clauses*, CCo)
 4. **Name every literal that carries meaning.** Rates, thresholds, limits, sizes and labels are named constants, or named locals when one function uses them (`vip_discount_rate`, not `0.85`). Bare literals are allowed only for 0, 1, an empty string or collection, and values whose meaning is obvious where they appear. (CC G25)
 5. **Each branch of a conditional expression is a name.** `vip_discount_rate if is_vip_member else standard_discount_rate`, never `total * 0.85 if user.tier == "VIP" else total * 0.90`. A branch may be a single call, never arithmetic or a chain. If a branch needs more, use a guard clause.
-6. **Typed inputs, one source of truth.** Pass domain value types, not loose primitives. Derive a value from its source instead of also accepting it as a parameter: compute `cart_subtotal` from `items` rather than taking `cart_total` alongside `items`, where the two can disagree. Use exact types for exact values (an exact decimal type or integer minor units for money, never binary floating point). (RF *Replace Primitive with Object*, *Replace Parameter with Query*; CCo)
+6. **Typed inputs, one source of truth.** Pass domain value types, not loose primitives. Derive a value from its source instead of also accepting it as a parameter: compute `cart_subtotal` from `items` rather than taking `cart_total` alongside `items`, where the two can disagree. Use exact types for exact values (an exact decimal type or integer minor units for money, never binary floating point). Where type annotations are optional in the language, annotate every function and method, public and private: each parameter and the return type. (RF *Replace Primitive with Object*, *Replace Parameter with Query*; CCo)
 7. **Names say what, not how.** `calculate_discounted_total`, not `process_order`; `stock_count`, not `stock`; `item`, not `i`. (CC N1, G20)
 
 The worked before/after example for this rule is under **Name every step** in the language file.
@@ -83,23 +83,9 @@ Check each before you hand code over:
 9. **Shared mutable state.** No module-level mutable data; under concurrency, shared data is confined, copied or protected, and the critical section is as small as possible. (CC ch. 13, PP *Shared State Is Incorrect State*)
 10. **No dead or speculative code.** No commented-out code, unused parameters, "for later" hooks or pass-through wrappers. (RF *Speculative Generality*, *Remove Dead Code*)
 
-## Test code
-
-Test code is held to the same standard as production code: readability matters more in tests than anywhere else. (CC ch. 9)
-
-1. **One concept per test**, named as a sentence stating the behaviour it proves (`test_bulk_order_gets_discount_before_vat`). Several asserts are fine when they check that one concept.
-2. **Build, operate, check**: arrange the inputs, perform one action, assert the result, as three visible blocks.
-3. **Domain-specific test language**: builders and helpers that hide construction noise (`a_line(quantity=12)`), so the test shows only the values that matter.
-4. **F.I.R.S.T.**: fast, independent (no shared mutable fixtures, no order dependence), repeatable in any environment (no real clock, network or randomness), self-validating (pass or fail, no reading output), timely (written with the code).
-5. **Name every expected value, worked out by hand.** An expected result is a named literal with a one-line comment showing how it was worked out. It is never computed by repeating the production formula, because a test that repeats the formula passes when the formula is wrong. Inputs that sit on a limit come from the production constant (`BULK_DISCOUNT_THRESHOLD - 1`).
-6. **Cover boundaries and the neighbourhood of every bug**: test exactly at, just below and just above each threshold, and add more tests where one bug was found. (CC T5, T6)
-7. **Never skip or silence a failing test** without recording the open question it raises. (CC T4)
-
-The worked before/after example is under **Test code** in the language file.
-
 ## While reviewing
 
-1. Read [rules.md](rules.md) first and apply every section to every changed unit of production code; reviews skip test code. "The author asked for a light review" changes the tone, never the coverage.
+1. Read [rules.md](rules.md) first and apply every section to every changed unit of production code; leave out what **Scope** puts out of scope. "The author asked for a light review" changes the tone, never the coverage.
 2. Check every function against **The first rule: name every step** and every file against **The shape of readable code**.
 3. Report findings most severe first: correctness → design (responsibility, coupling, abstraction, concurrency) → names → duplication → comments and formatting.
 4. Each finding: location, the rule broken with its book term or heuristic ID (e.g. *Flag Argument*, CC G31 *Hidden Temporal Coupling*, PSD *Information Leakage*), and the concrete fix.
@@ -109,12 +95,10 @@ The worked before/after example is under **Test code** in the language file.
 
 | Thought | Reality |
 |---|---|
-| "It's only a demo / quick script." | Demos become production. Same bar. |
 | "The author said nothing pedantic." | Tone changes, coverage does not. |
 | "It works and is tested." | Working is the minimum, not the goal (PSD *strategic programming*). |
 | "That condition is short enough to read inline." | Two clauses get names. |
 | "Everyone knows what 0.85 means here." | Name it. |
 | "Renaming the flag is enough." | A flag means two functions. |
 | "The linter passed, so it's clean." | Linters catch formatting, not design. |
-| "It's just test code." | Tests are read more than production code; same bar. |
 | "This language does it differently." | Apply the rule with the language's own construct; the language file says where its idiom wins. |

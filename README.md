@@ -91,7 +91,7 @@ That's it. The rules apply on their own.
 | **`clean-code` skill** | Automatically, whenever Claude writes or reviews code | Applies the rules as the code is written. |
 | **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch; with no target, the current branch | Runs the reviewer and shows its report. |
 | **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
-| **Pull request gate** | Automatically, before Claude runs `gh pr create` | Checks the whole branch once and blocks clear problems. Claude fixes them in a new commit and opens the pull request again. Commits stay fast, and your own pull requests are untouched. |
+| **Pull request gate** | Automatically, before Claude runs `gh pr create` | Checks the whole branch once and blocks clear problems. Claude fixes them in a new commit, pushes and opens the pull request again. Commits stay fast, and your own pull requests are untouched. |
 
 ## 🛑 What the pull request gate blocks
 

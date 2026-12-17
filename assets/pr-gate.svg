@@ -22,7 +22,7 @@
 
   <text x="24" y="70" class="line" style="animation-delay:.3s"><tspan class="prompt">❯</tspan> add a VIP discount to checkout</text>
   <text x="24" y="100" class="line" style="animation-delay:1.3s"><tspan class="dim">●</tspan> Write  checkout/discount.py</text>
-  <text x="24" y="126" class="line" style="animation-delay:2.1s"><tspan class="dim">●</tspan> Bash   git commit -m "Add VIP discount"  <tspan class="dim">(no wait)</tspan></text>
+  <text x="24" y="126" class="line" style="animation-delay:2.1s"><tspan class="dim">●</tspan> Bash   git commit -m "Add VIP discount" &amp;&amp; git push  <tspan class="dim">(not gated)</tspan></text>
   <text x="24" y="152" class="line" style="animation-delay:2.9s"><tspan class="dim">●</tspan> Bash   gh pr create --fill</text>
   <text x="24" y="182" class="line bad" style="animation-delay:3.9s">✗ Clean-code gate blocked the pull request:</text>
   <text x="48" y="208" class="line" style="animation-delay:4.5s"><tspan class="dim">discount.py:14</tspan>  magic number 0.85  →  <tspan class="name">VIP_DISCOUNT_RATE</tspan></text>

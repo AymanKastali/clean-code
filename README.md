@@ -25,41 +25,16 @@ AI agents write code that passes the tests and that nobody can read six months l
 
 ## 🔍 Before / after
 
-**❌ Without the plugin.** It works, but you have to decode it:
+**❌ Left: without the plugin.** It works, but you have to decode it. **✅ Right: with the plugin.** Every step has a name, so it reads like plain English:
 
-```python
-def process_order(user, cart_total, items):
-    if user.is_active and not user.is_suspended and (cart_total > 100 or user.tier == "VIP") and len(items) > 0:
-        return cart_total * 0.85 if user.tier == "VIP" else cart_total * 0.90
-    return None
-```
-
-**✅ With the plugin.** Every step has a name, so it reads like plain English:
-
-```python
-def calculate_discounted_total(user: User, items: list[Item]) -> Decimal | None:
-    cart_subtotal = sum((item.price for item in items), Decimal("0.00"))
-    has_items_in_cart = len(items) > 0
-    account_in_good_standing = user.is_active and not user.is_suspended
-    is_vip_member = user.tier is Tier.VIP
-    is_over_discount_threshold = cart_subtotal > DISCOUNT_THRESHOLD
-
-    is_eligible_for_discount = (
-        account_in_good_standing
-        and has_items_in_cart
-        and (is_over_discount_threshold or is_vip_member)
-    )
-    if not is_eligible_for_discount:
-        return None
-
-    applied_discount = VIP_DISCOUNT_RATE if is_vip_member else STANDARD_DISCOUNT_RATE
-    return (cart_subtotal * (1 - applied_discount)).quantize(CENT, rounding=ROUND_HALF_UP)
-```
+<p align="center">
+  <img src="assets/pr-review.svg" width="100%" alt="A pull request split diff. Left, the old process_order function: one cramped condition with magic numbers, flagged by clean-code-reviewer for magic numbers, an inline and/or condition, money as float and a name that hides its result. Right, the clean calculate_discounted_total function where every step has a name.">
+</p>
 
 Also: the total is computed from `items` instead of passed in, money is `Decimal`, and `0.85` and `100` are now named constants.
 
 > [!TIP]
-> **The newcomer test:** read only the names on the left. If they tell the whole story, the code is clean.
+> **The newcomer test:** read only the names before each `=` on the right. If they tell the whole story, the code is clean.
 
 ## 💡 Why it's useful
 

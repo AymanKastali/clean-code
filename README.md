@@ -31,7 +31,7 @@ AI agents write code that passes the tests and that nobody can read six months l
   <img src="assets/pr-review.svg" width="100%" alt="A pull request split diff. Left, the old process_order function: one cramped condition with magic numbers, flagged by clean-code-reviewer for magic numbers, an inline and/or condition, money as float and a name that hides its result. Right, the clean calculate_discounted_total function where every step has a name.">
 </p>
 
-Also: the total is computed from `items` instead of passed in, money is `Decimal`, and `0.85` and `100` are now named constants.
+Also: the total is computed from `items` instead of passed in, so the two can never disagree.
 
 > [!TIP]
 > **The newcomer test:** read only the names before each `=` on the right. If they tell the whole story, the code is clean.
@@ -70,7 +70,7 @@ That's it. The rules apply on their own.
 ## ⚙️ How it works
 
 <p align="center">
-  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code, and Claude writes it with the clean-code skill. When a pull request is ready, you run /clean-code:review on it, which hands only the target to a fresh-context reviewer agent that reads the skill\'s rules and reports back to you with a verdict. Your project\'s own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill\'s rules, and the reviewer follows them too.">
+  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code, and Claude writes it with the clean-code skill. When a pull request is ready, you run /clean-code:review on it, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the reviewer follows them too.">
 </p>
 
 **Rule #1: name every step.** Every intermediate result, compound condition and meaningful literal gets a name from the business domain. After that come [150+ rules in 15 sections](skills/clean-code/rules.md). Where the books disagree, [the skill](skills/clean-code/SKILL.md) says which rule wins.

@@ -94,20 +94,19 @@ That's it. The rules apply on their own.
 |---|---|---|
 | **`clean-code` skill** | Automatically, whenever Claude writes or reviews code | Applies the rules as the code is written. |
 | **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch; with no target, the current branch | Runs the reviewer and shows its report. |
-| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
+| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews production code (tests are skipped) with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
 | **Pull request gate** | Automatically, before Claude opens a pull request (`gh pr create` or any MCP `create_pull_request` tool) | Checks the whole branch once and blocks clear problems. Claude fixes them in a new commit, pushes and opens the pull request again. Commits stay fast, and your own pull requests are untouched. |
 | **Push gate** | Automatically, before Claude runs `git push` to a branch that has an open pull request | Checks only the new commits and blocks clear problems, so follow-up commits get the same check as the pull request. Claude fixes them in a new commit and pushes again. Your own pushes are untouched. |
 
 ## 🛑 What the gates block
 
-Both gates block only problems that are certain from the diff, never matters of style:
+Both gates block only problems that are certain from the diff, never matters of style. They and the reviewer check production code only and skip tests, to stay fast:
 
 - **Magic numbers**: `0.85` instead of `VIP_DISCOUNT_RATE`
 - **Unnamed conditions**: three or more clauses inline, or `and` mixed with `or`
 - **Flag arguments**: `def price(total, vip): if vip: ...`
 - **Swallowed errors**: `except Exception: return None`
 - **Dead code**: commented-out blocks, unused imports, functions and parameters
-- **Tests that repeat the formula** they are meant to check
 - **Floats for money**
 
 The skill and the reviewer go much further.

@@ -69,8 +69,8 @@ That's it. The rules apply on their own.
 | Part | When it runs | What it does |
 |---|---|---|
 | **`clean-code` skill** | Automatically, whenever Claude writes or reviews production code | Applies the rules as the code is written. |
-| **`/clean-code:review`** | When a pull request is ready: `/clean-code:review 42` or the pull request's URL. With no target, it reviews the current branch's open pull request; it also takes files, a commit range or a branch | Runs the reviewer and shows its report. |
-| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews production code (tests, one-off scripts, demos and examples are skipped) with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
+| **`/clean-code:review`** | When a pull request is ready: `/clean-code:review 42` or the pull request's URL. With no target, it reviews the current branch's open pull request; it also takes files, a commit range or a branch | Runs the reviewer and shows its report. Add `--fix` (`/clean-code:review 42 --fix`) and Claude then fixes the findings in your working tree, asks when a fix needs your call, and leaves committing to you. |
+| **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews production code (tests, one-off scripts, demos and examples are skipped) with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It reports and leaves the fixes to you. |
 
 ## ⚙️ How it works
 

@@ -37,7 +37,7 @@ It won't let a magic number through, not even in a "quick fix".
 ## 🔍 Before / after
 
 <p align="center">
-  <img src="assets/pr-review.svg" width="100%" alt="A pull request split diff. Left, the old process_order function: one cramped condition with magic numbers, flagged by clean-code-reviewer for magic numbers, an inline and/or condition, money as float, a name that hides its result and a cart_total that can disagree with the items. Right, the clean calculate_discounted_total function where every step has a name.">
+  <img src="assets/before-after.svg" width="100%" alt="Passes every test. Reads like a puzzle. Before: a shipping fee function, fee(o, u), with nested conditional expressions and magic numbers 50, 4.99, 2 and 1.5 underlined in red. After running /clean-code:review 42 --fix: shipping_fee(order, customer) where each condition and number has a name, such as is_large_order, FREE_SHIPPING_MINIMUM and FEE_PER_EXTRA_KG.">
 </p>
 
 ## 💡 Why it's useful

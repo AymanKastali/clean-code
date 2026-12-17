@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/stars/AymanKastali/clean-code?style=flat-square&color=111111&label=stars" alt="Stars">
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
-  <img src="https://img.shields.io/badge/rules-150%2B-111111?style=flat-square" alt="150+ rules">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
+  <a href="https://github.com/AymanKastali/clean-code/stargazers"><img src="https://img.shields.io/github/stars/AymanKastali/clean-code?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=github&amp;label=stars&amp;color=8957e5" alt="GitHub stars"></a>
+  <a href="#-install"><img src="https://img.shields.io/badge/Claude_Code-plugin-D97757?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=claude" alt="Claude Code plugin"></a>
+  <a href="skills/clean-code/rules.md"><img src="https://img.shields.io/badge/rules-150%2B-2ea043?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=bookstack" alt="150+ rules"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=opensourceinitiative" alt="MIT license"></a>
 </p>
 
 <p align="center">

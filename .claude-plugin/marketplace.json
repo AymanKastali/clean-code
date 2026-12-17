@@ -9,7 +9,7 @@
     {
       "name": "clean-code",
       "source": "./",
-      "description": "Clean code rules applied while Claude writes, changes and reviews code in any language, plus a fresh-context reviewer and a commit gate.",
+      "description": "Clean code rules applied while Claude writes, changes and reviews code in any language, plus a fresh-context reviewer and a pull request gate.",
       "category": "engineering"
     }
   ]

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".claude-plugin/icon.png" width="128" alt="clean-code logo: a green check mark between purple curly braces">
+</p>
+
 <h1 align="center">clean-code</h1>
 
 <p align="center">
@@ -16,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/commit-gate.svg" width="820" alt="Claude writes a discount function, the commit gate blocks it on a magic number and an unnamed condition, Claude names them and commits.">
+  <img src="assets/pr-gate.svg" width="820" alt="Claude writes a discount function and commits it, the pull request gate blocks the pull request on a magic number and an unnamed condition, Claude names them, commits the fix and opens the pull request.">
 </p>
 
 ---
@@ -67,7 +71,7 @@ Also: the total is computed from `items` instead of passed in, money is `Decimal
 |---|---|
 | Code you have to decode | Code a newcomer reads once, top to bottom |
 | "Just a demo" means anything goes | Demos, scripts and tests meet the same bar |
-| Review after the commit, if ever | A reviewer on demand, plus a check before every commit |
+| Review after the merge, if ever | A reviewer on demand, plus a check before every pull request |
 | Vague advice | Named rules with book references (*Flag Argument*, CC G31) |
 | One style for every language | Each language keeps its idioms, and your conventions win |
 
@@ -89,11 +93,11 @@ That's it. The rules apply on their own.
 | Part | When it runs | What it does |
 |---|---|---|
 | **`clean-code` skill** | Automatically, whenever Claude writes or reviews code | Applies the rules as the code is written. |
-| **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch | Runs the reviewer and shows its report. |
+| **`/clean-code:review`** | When you type it, optionally with files, a commit range or a branch; with no target, the current branch | Runs the reviewer and shows its report. |
 | **`clean-code:reviewer` agent** | From `/clean-code:review` or `@agent-clean-code:reviewer` | Reviews with a fresh context. Each finding gives `path:line`, the rule and the fix, and the review ends with a verdict. It never edits files. |
-| **Commit gate** | Automatically, before Claude runs `git commit` | Blocks clear problems. Claude fixes them and commits again. Your own commits are untouched. |
+| **Pull request gate** | Automatically, before Claude opens a pull request (`gh pr create` or any MCP `create_pull_request` tool) | Checks the whole branch once and blocks clear problems. Claude fixes them in a new commit, pushes and opens the pull request again. Commits stay fast, and your own pull requests are untouched. |
 
-## 🛑 What the commit gate blocks
+## 🛑 What the pull request gate blocks
 
 It blocks only problems that are certain from the diff, never matters of style:
 
@@ -110,7 +114,7 @@ The skill and the reviewer go much further.
 ## ⚙️ How it works
 
 <p align="center">
-  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code. Claude writes it with the clean-code skill, and its git commit passes through the commit gate, which sends back blockers to fix or, when the change is clean, lets the commit through. Any time, you can run /clean-code:review, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the commit gate and the reviewer follow them too.">
+  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code. Claude writes it with the clean-code skill, and commits it; when Claude opens a pull request, the branch passes through the pull request gate, which sends back blockers to fix or, when the change is clean, lets the pull request open. Any time, you can run /clean-code:review, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the pull request gate and the reviewer follow them too.">
 </p>
 
 **Rule #1: name every step.** Every intermediate result, compound condition and meaningful literal gets a name from the business domain. After that come [150+ rules in 15 sections](skills/clean-code/rules.md). Where the books disagree, [the skill](skills/clean-code/SKILL.md) says which rule wins.

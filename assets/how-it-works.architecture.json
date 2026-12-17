@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How the clean-code plugin works",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": ".archify/architecture-how-it-works-20261217-092738/how-it-works.html",
+    "repository": {
+      "url": "git@github.com:AymanKastali/clean-code.git",
+      "provider": "github",
+      "link_mode": "local-only",
+      "revision": "7ffdf34a77815c29c4ac329969ec2f3580dffe81"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "you",
+      "type": "external",
+      "label": "You",
+      "sublabel": "ask Claude for code"
+    },
+    {
+      "id": "claude",
+      "type": "frontend",
+      "label": "Claude Code",
+      "sublabel": "writes, commits, opens PRs"
+    },
+    {
+      "id": "skill",
+      "type": "backend",
+      "label": "clean-code skill",
+      "sublabel": "rules.md \u00b7 Python, Go files",
+      "sources": [
+        {
+          "path": "skills/clean-code/SKILL.md",
+          "line": 1,
+          "end_line": 14
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Pull request gate",
+      "sublabel": "hook before Claude opens a PR",
+      "sources": [
+        {
+          "path": "hooks/hooks.json",
+          "line": 1,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "pr-opened",
+      "type": "database",
+      "label": "PR opened",
+      "sublabel": "no blockers, pull request opens",
+      "sources": [
+        {
+          "path": "hooks/hooks.json",
+          "line": 12,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "type": "external",
+      "label": "/clean-code:review",
+      "sublabel": "you run it any time",
+      "sources": [
+        {
+          "path": "skills/review/SKILL.md",
+          "line": 1,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "reviewer",
+      "type": "backend",
+      "label": "Reviewer agent",
+      "sublabel": "fresh context, never edits",
+      "sources": [
+        {
+          "path": "agents/reviewer.md",
+          "line": 1,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "conventions",
+      "type": "database",
+      "label": "Your project's own rules",
+      "sublabel": "CLAUDE.md \u00b7 AGENTS.md \u00b7 CONTEXT.md",
+      "sources": [
+        {
+          "path": "skills/clean-code/SKILL.md",
+          "line": 14,
+          "end_line": 14
+        },
+        {
+          "path": "agents/reviewer.md",
+          "line": 10,
+          "end_line": 10
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "clean-code plugin",
+      "wraps": [
+        "skill",
+        "gate",
+        "command",
+        "reviewer"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ask",
+      "from": "you",
+      "to": "claude",
+      "label": "asks for code",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write",
+      "from": "claude",
+      "to": "skill",
+      "label": "writes with",
+      "variant": "emphasis"
+    },
+    {
+      "id": "open-pr",
+      "from": "claude",
+      "to": "gate",
+      "label": "opens a PR"
+    },
+    {
+      "id": "block",
+      "from": "gate",
+      "to": "claude",
+      "label": "blockers to fix",
+      "variant": "security"
+    },
+    {
+      "id": "pass",
+      "from": "gate",
+      "to": "pr-opened",
+      "label": "clean",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-review",
+      "from": "you",
+      "to": "command",
+      "label": "any time",
+      "variant": "dashed"
+    },
+    {
+      "id": "delegate",
+      "from": "command",
+      "to": "reviewer",
+      "label": "target only"
+    },
+    {
+      "id": "reviewer-rules",
+      "from": "reviewer",
+      "to": "skill",
+      "label": "reads rules"
+    },
+    {
+      "id": "reviewer-conventions",
+      "from": "reviewer",
+      "to": "conventions",
+      "label": "reads them too"
+    },
+    {
+      "id": "report",
+      "from": "reviewer",
+      "to": "you",
+      "label": "report + verdict",
+      "variant": "dashed"
+    },
+    {
+      "id": "skill-yields",
+      "from": "skill",
+      "to": "conventions",
+      "label": "your rules win"
+    },
+    {
+      "id": "gate-reads",
+      "from": "gate",
+      "to": "conventions",
+      "label": "follows them too"
+    }
+  ]
+}

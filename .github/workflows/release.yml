@@ -21,12 +21,13 @@ jobs:
             exit 0
           fi
           pr_body=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].body // ""')
-          # The summary is the "## Release notes" section of the pull request that bumped the version.
-          summary=$(printf '%s\n' "$pr_body" | awk '/^## /{in_section = ($0 ~ /^## Release notes/); next} in_section')
-          if [ -z "$(printf '%s' "$summary" | tr -d '[:space:]')" ]; then
+          # The release notes are the "## Release notes" section of the merged pull request.
+          # shortcut: notes come from the pull request of the current push, so re-run a failed release before merging the next one.
+          release_notes=$(printf '%s\n' "$pr_body" | awk '/^## /{in_section = ($0 ~ /^## Release notes/); next} in_section')
+          if [ -z "$(printf '%s' "$release_notes" | tr -d '[:space:]')" ]; then
             echo "::error::The pull request that bumped to $tag has no '## Release notes' section. Add one to its description, then re-run this job."
             exit 1
           fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "$summary" --generate-notes
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "$release_notes" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

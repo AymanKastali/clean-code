@@ -50,7 +50,7 @@
       "id": "command",
       "type": "external",
       "label": "/clean-code:review",
-      "sublabel": "you run it before a PR",
+      "sublabel": "you run it on a PR",
       "sources": [
         {
           "path": "skills/review/SKILL.md",

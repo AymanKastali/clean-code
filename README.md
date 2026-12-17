@@ -32,30 +32,24 @@
 - 📖 *The Pragmatic Programmer*
 - 📖 *Code Complete*
 
-It won't let a magic number through, not even in a "quick demo".
+It won't let a magic number through, not even in a "quick fix".
 
 ## 🔍 Before / after
 
-**❌ Left: without the plugin.** It works, but you have to decode it. **✅ Right: with the plugin.** Every step has a name, so it reads like plain English:
-
 <p align="center">
-  <img src="assets/pr-review.svg" width="100%" alt="A pull request split diff. Left, the old process_order function: one cramped condition with magic numbers, flagged by clean-code-reviewer for magic numbers, an inline and/or condition, money as float and a name that hides its result. Right, the clean calculate_discounted_total function where every step has a name.">
+  <img src="assets/pr-review.svg" width="100%" alt="A pull request split diff. Left, the old process_order function: one cramped condition with magic numbers, flagged by clean-code-reviewer for magic numbers, an inline and/or condition, money as float, a name that hides its result and a cart_total that can disagree with the items. Right, the clean calculate_discounted_total function where every step has a name.">
 </p>
-
-Also: the total is computed from `items` instead of passed in, so the two can never disagree.
-
-> [!TIP]
-> **The newcomer test:** read only the names before each `=` on the right. If they tell the whole story, the code is clean.
 
 ## 💡 Why it's useful
 
 | Without it | With it |
 |---|---|
-| Code you have to decode | Code a newcomer reads once, top to bottom |
-| "Just a demo" means anything goes | Demos, scripts and tests meet the same bar |
-| Review after the merge, if ever | A reviewer you run when a pull request is ready |
-| Vague advice | Named rules with book references (*Flag Argument*, CC G31) |
-| One style for every language | Each language keeps its idioms, and your conventions win |
+| Code that works, but has to be decoded | Code that reads top to bottom on the first pass |
+| Magic numbers, cramped conditions, vague names | Every value, condition and step has a name |
+| "Just a quick fix" lowers the bar | Every production change meets the same rules |
+| "Looks good to me" reviews | Findings with `path:line`, the rule broken and the fix |
+| Advice with no source | Rules named from five books (*Flag Argument*, CC F3) |
+| One style forced on every language | Each language keeps its idioms; your project's conventions win |
 
 ## 🚀 Install
 
@@ -84,13 +78,15 @@ That's it. The rules apply on their own.
   <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code, and Claude writes it with the clean-code skill. When a pull request is ready, you run /clean-code:review on it, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the reviewer follows them too.">
 </p>
 
-**Rule #1: name every step.** Every intermediate result, compound condition and meaningful literal gets a name from the business domain. After that come [150+ rules in 15 sections](skills/clean-code/rules.md). Where the books disagree, [the skill](skills/clean-code/SKILL.md) says which rule wins.
+**Rule #1 outranks every other: name every step.** Every intermediate result, compound condition and meaningful literal gets a name from the business domain.
+
+Behind it, [the rule catalogue](skills/clean-code/rules.md) covers names, functions, comments, classes, errors, boundaries, concurrency and duplication, each rule traced to its book. Where the books disagree, [the skill](skills/clean-code/SKILL.md) says which one wins.
 
 > [!NOTE]
-> **Your rules win.** Precedence, highest first:
+> **Your rules win.** When two rules conflict, the higher one decides:
 >
-> 1. Your project's conventions in `CLAUDE.md`, `AGENTS.md` or `CONTEXT.md`
-> 2. The language file: [Python](skills/clean-code/languages/python.md), [Go](skills/clean-code/languages/go.md)
+> 1. Your project's conventions: `CLAUDE.md`, `AGENTS.md`, `CONTEXT.md` or a style guide
+> 2. The language's idioms: [Python](skills/clean-code/languages/python.md), [Go](skills/clean-code/languages/go.md), or the standard conventions of any other language
 > 3. The general rules
 
 ## 📄 License

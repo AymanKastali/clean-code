@@ -9,12 +9,12 @@
     "legend": {
       "mode": "hidden"
     },
-    "output": ".archify/architecture-how-it-works-20261217-103658/how-it-works.html",
+    "output": ".archify/architecture-how-it-works-20261217-121021/how-it-works.html",
     "repository": {
       "url": "git@github.com:AymanKastali/clean-code.git",
       "provider": "github",
       "link_mode": "local-only",
-      "revision": "8e6c08c16daeb213522d46a4c383b712c88dfc1a"
+      "revision": "fe89a6562dbcd9c2f264e49746e90b5cf4ef31ed"
     }
   },
   "layout": {
@@ -31,7 +31,7 @@
       "id": "claude",
       "type": "frontend",
       "label": "Claude Code",
-      "sublabel": "writes, commits, pushes"
+      "sublabel": "writes the code"
     },
     {
       "id": "skill",
@@ -47,46 +47,10 @@
       ]
     },
     {
-      "id": "gate",
-      "type": "security",
-      "label": "PR + push gates",
-      "sublabel": "hooks before a PR or push",
-      "sources": [
-        {
-          "path": "hooks/hooks.json",
-          "line": 1,
-          "end_line": 34
-        }
-      ]
-    },
-    {
-      "id": "pr-opened",
-      "type": "database",
-      "label": "PR opened or updated",
-      "sublabel": "no blockers, it goes through",
-      "sources": [
-        {
-          "path": "hooks/hooks.json",
-          "line": 12,
-          "end_line": 12
-        },
-        {
-          "path": "hooks/hooks.json",
-          "line": 18,
-          "end_line": 18
-        },
-        {
-          "path": "hooks/hooks.json",
-          "line": 28,
-          "end_line": 28
-        }
-      ]
-    },
-    {
       "id": "command",
       "type": "external",
       "label": "/clean-code:review",
-      "sublabel": "you run it any time",
+      "sublabel": "you run it on a PR",
       "sources": [
         {
           "path": "skills/review/SKILL.md",
@@ -133,7 +97,6 @@
       "label": "clean-code plugin",
       "wraps": [
         "skill",
-        "gate",
         "command",
         "reviewer"
       ]
@@ -155,30 +118,10 @@
       "variant": "emphasis"
     },
     {
-      "id": "open-pr",
-      "from": "claude",
-      "to": "gate",
-      "label": "opens or pushes"
-    },
-    {
-      "id": "block",
-      "from": "gate",
-      "to": "claude",
-      "label": "blockers to fix",
-      "variant": "security"
-    },
-    {
-      "id": "pass",
-      "from": "gate",
-      "to": "pr-opened",
-      "label": "clean",
-      "variant": "emphasis"
-    },
-    {
       "id": "run-review",
       "from": "you",
       "to": "command",
-      "label": "any time",
+      "label": "PR ready",
       "variant": "dashed"
     },
     {
@@ -211,12 +154,6 @@
       "from": "skill",
       "to": "conventions",
       "label": "your rules win"
-    },
-    {
-      "id": "gate-reads",
-      "from": "gate",
-      "to": "conventions",
-      "label": "follows them too"
     }
   ]
 }

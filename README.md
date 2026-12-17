@@ -115,7 +115,7 @@ The skill and the reviewer go much further.
 ## ⚙️ How it works
 
 <p align="center">
-  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code. Claude writes it with the clean-code skill, and commits it; when Claude opens a pull request, the branch passes through the pull request gate, which sends back blockers to fix or, when the change is clean, lets the pull request open. Any time, you can run /clean-code:review, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the pull request gate and the reviewer follow them too.">
+  <img src="assets/how-it-works.svg" width="100%" alt="You ask Claude Code for code. Claude writes it with the clean-code skill, and commits it; when Claude opens a pull request or pushes to an open one, the change passes through the pull request and push gates, which send back blockers to fix or, when the change is clean, let the pull request open or the push go through. Any time, you can run /clean-code:review, which hands only the target to a fresh-context reviewer agent that reads the skill's rules and reports back to you with a verdict. Your project's own rules (CLAUDE.md, AGENTS.md, CONTEXT.md) win over the skill's rules, and the gates and the reviewer follow them too.">
 </p>
 
 **Rule #1: name every step.** Every intermediate result, compound condition and meaningful literal gets a name from the business domain. After that come [150+ rules in 15 sections](skills/clean-code/rules.md). Where the books disagree, [the skill](skills/clean-code/SKILL.md) says which rule wins.

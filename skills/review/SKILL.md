@@ -17,7 +17,7 @@ Without `--fix`, stop here.
 
 With `--fix` and a verdict of `approve`, stop here too. With `--fix` and a verdict of `request changes`, fix the findings yourself, following the `clean-code` skill:
 
-1. Edit the reviewed code in the working tree. When the target is a pull request whose branch is not checked out, check it out first (`gh pr checkout <pull request>`); if the working tree has uncommitted changes, stop and ask the user instead.
-2. Fix every finding. When a fix depends on something only the user knows, such as what a name means in the business or which behaviour is intended, ask before guessing.
+1. Edit the reviewed code in the working tree. When the target is a pull request or branch that is not checked out, check it out first (`gh pr checkout <pull request>`, `git switch <branch>`); if the working tree has uncommitted changes, stop and ask the user instead.
+2. Fix every finding. When a fix depends on something only the user knows, such as what a name means in the business or which behaviour is intended, ask before guessing. If you cannot ask, leave that finding unfixed and list the question.
 3. Run the project's tests, if it has any, and fix what your changes broke.
 4. Do not commit or push. Say which branch you checked out, if you switched; list what you changed, and each finding you did not fix with the reason.

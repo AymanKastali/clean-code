@@ -63,7 +63,7 @@
       "id": "reviewer",
       "type": "backend",
       "label": "Reviewer agent",
-      "sublabel": "fresh context, never edits",
+      "sublabel": "fresh context, reports only",
       "sources": [
         {
           "path": "agents/reviewer.md",

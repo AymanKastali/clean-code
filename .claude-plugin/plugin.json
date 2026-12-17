@@ -1,7 +1,7 @@
 {
   "name": "clean-code",
   "version": "0.6.0",
-  "description": "Clean code rules from five textbooks (Clean Code, Refactoring, A Philosophy of Software Design, The Pragmatic Programmer, Code Complete), applied while Claude writes, changes and reviews production code in any language. Tests, one-off scripts and demos are left out. Ships a fresh-context reviewer you run on a pull request when it is ready.",
+  "description": "Clean code rules from five textbooks (Clean Code, Refactoring, A Philosophy of Software Design, The Pragmatic Programmer, Code Complete), applied while Claude writes, changes and reviews production code in any language. Tests, one-off scripts, demos and examples are left out. Ships a fresh-context reviewer you run on a pull request when it is ready.",
   "author": {
     "name": "Ayman Kastali",
     "url": "https://github.com/AymanKastali"

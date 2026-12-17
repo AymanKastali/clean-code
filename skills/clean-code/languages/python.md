@@ -10,7 +10,7 @@ Python idioms for the clean-code rules, and the worked examples. Where an idiom 
 - **Errors**: raise a specific exception type with context; catch the narrowest type you can handle; re-raise in domain terms with `raise DomainError(...) from error`. Never `except Exception:` or a bare `except:` that returns `None` or a default.
 - **Missing values**: return `X | None` only when absence is a normal answer, and say so in the type; return an empty collection, never `None`, where a collection is expected.
 - **Resources**: acquire with `with`, so release happens on every path.
-- **Types**: `-> None` is part of the return type. Annotate a variable only where the type checker cannot infer its type, such as an empty collection (`totals: list[Decimal] = []`).
+- **Types**: annotate a function that returns nothing with `-> None`. Annotate a variable only where the type checker cannot infer its type, such as an empty collection (`totals: list[Decimal] = []`).
 - **Mutable defaults**: never a mutable default argument (`items=[]`); default to `None` or use `field(default_factory=list)`.
 - **Short names**: one-letter names only in a comprehension or a loop of a few lines over an obvious collection.
 - **Conditional expressions**: `a if condition else b`, where each branch is a name or a single call.

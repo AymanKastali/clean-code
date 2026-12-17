@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/AymanKastali/clean-code/stargazers"><img src="https://img.shields.io/github/stars/AymanKastali/clean-code?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=github&amp;label=stars&amp;color=8957e5" alt="GitHub stars"></a>
+  <a href="https://github.com/AymanKastali/clean-code/releases/latest"><img src="https://img.shields.io/github/v/release/AymanKastali/clean-code?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=github&amp;label=release&amp;color=bf8700" alt="Latest release"></a>
   <a href="#-install"><img src="https://img.shields.io/badge/Claude_Code-plugin-D97757?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=claude" alt="Claude Code plugin"></a>
   <a href="skills/clean-code/rules.md"><img src="https://img.shields.io/badge/rules-150%2B-2ea043?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=bookstack" alt="150+ rules"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge&amp;logoColor=white&amp;labelColor=24292f&amp;logo=opensourceinitiative" alt="MIT license"></a>
@@ -21,7 +22,17 @@
 
 ---
 
-AI agents write code that passes the tests and that nobody can read six months later. **clean-code** puts a strict reviewer inside Claude, trained on *Clean Code*, *Refactoring*, *A Philosophy of Software Design*, *The Pragmatic Programmer* and *Code Complete*. It won't let a magic number through, not even in a "quick demo".
+**AI agents write code that passes the tests, and that nobody can read six months later.**
+
+**clean-code** puts a strict reviewer inside Claude, trained on five classics:
+
+- 📖 *Clean Code*
+- 📖 *Refactoring*
+- 📖 *A Philosophy of Software Design*
+- 📖 *The Pragmatic Programmer*
+- 📖 *Code Complete*
+
+It won't let a magic number through, not even in a "quick demo".
 
 ## 🔍 Before / after
 

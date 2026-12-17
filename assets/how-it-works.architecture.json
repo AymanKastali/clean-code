@@ -9,12 +9,12 @@
     "legend": {
       "mode": "hidden"
     },
-    "output": ".archify/architecture-how-it-works-20261217-092738/how-it-works.html",
+    "output": ".archify/architecture-how-it-works-20261217-103658/how-it-works.html",
     "repository": {
       "url": "git@github.com:AymanKastali/clean-code.git",
       "provider": "github",
       "link_mode": "local-only",
-      "revision": "7ffdf34a77815c29c4ac329969ec2f3580dffe81"
+      "revision": "8e6c08c16daeb213522d46a4c383b712c88dfc1a"
     }
   },
   "layout": {
@@ -31,7 +31,7 @@
       "id": "claude",
       "type": "frontend",
       "label": "Claude Code",
-      "sublabel": "writes, commits, opens PRs"
+      "sublabel": "writes, commits, pushes"
     },
     {
       "id": "skill",
@@ -49,26 +49,36 @@
     {
       "id": "gate",
       "type": "security",
-      "label": "Pull request gate",
-      "sublabel": "hook before Claude opens a PR",
+      "label": "PR + push gates",
+      "sublabel": "hooks before a PR or push",
       "sources": [
         {
           "path": "hooks/hooks.json",
           "line": 1,
-          "end_line": 18
+          "end_line": 34
         }
       ]
     },
     {
       "id": "pr-opened",
       "type": "database",
-      "label": "PR opened",
-      "sublabel": "no blockers, pull request opens",
+      "label": "PR opened or updated",
+      "sublabel": "no blockers, it goes through",
       "sources": [
         {
           "path": "hooks/hooks.json",
           "line": 12,
           "end_line": 12
+        },
+        {
+          "path": "hooks/hooks.json",
+          "line": 18,
+          "end_line": 18
+        },
+        {
+          "path": "hooks/hooks.json",
+          "line": 28,
+          "end_line": 28
         }
       ]
     },
@@ -148,7 +158,7 @@
       "id": "open-pr",
       "from": "claude",
       "to": "gate",
-      "label": "opens a PR"
+      "label": "opens or pushes"
     },
     {
       "id": "block",

@@ -7,7 +7,7 @@ description: Use when writing, changing, refactoring or reviewing code in any pr
 
 Code is read far more than it is written. Every line you write or approve must read like well-written prose to a newcomer: intention-revealing names, small focused units, one level of abstraction per function, no duplication, no dead or speculative code.
 
-**Scope:** every programming language, production code and test code. The rules are language-neutral; names in them are illustrations, written in the target language's own casing. Apply each rule with the language's own construct (a record, struct or value class for a value type; the language's exact decimal type, or integer minor units, for money; its standard error mechanism for errors) and follow its standard conventions (CC G24).
+**Scope:** every programming language, production code and test code when writing; production code only when reviewing. The rules are language-neutral; names in them are illustrations, written in the target language's own casing. Apply each rule with the language's own construct (a record, struct or value class for a value type; the language's exact decimal type, or integer minor units, for money; its standard error mechanism for errors) and follow its standard conventions (CC G24).
 
 **Language file.** Before writing or reviewing a file, read `languages/<language>.md` for its language if one exists ([python.md](languages/python.md), [go.md](languages/go.md)). It holds the worked examples and the idioms that take precedence over a general rule where the two conflict. With no language file, apply the rules through the language's standard conventions.
 
@@ -99,9 +99,9 @@ The worked before/after example is under **Test code** in the language file.
 
 ## While reviewing
 
-1. Read [rules.md](rules.md) first and apply every section to every changed unit, production and test. "The author asked for a light review" changes the tone, never the coverage.
-2. Check every function against **The first rule: name every step**, every file against **The shape of readable code**, and every test against **Test code**.
-3. Report findings most severe first: correctness → design (responsibility, coupling, abstraction, concurrency) → names → duplication → tests → comments and formatting.
+1. Read [rules.md](rules.md) first and apply every section to every changed unit of production code; reviews skip test code. "The author asked for a light review" changes the tone, never the coverage.
+2. Check every function against **The first rule: name every step** and every file against **The shape of readable code**.
+3. Report findings most severe first: correctness → design (responsibility, coupling, abstraction, concurrency) → names → duplication → comments and formatting.
 4. Each finding: location, the rule broken with its book term or heuristic ID (e.g. *Flag Argument*, CC G31 *Hidden Temporal Coupling*, PSD *Information Leakage*), and the concrete fix.
 5. End with a verdict: approve, or request changes.
 
